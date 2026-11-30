@@ -1,0 +1,49 @@
+<h2>Your cart</h2>
+
+@if (cart.items().length === 0) {
+  <p>Your cart is empty.</p>
+  <a routerLink="/shop" class="btn btn-primary">Browse the shop</a>
+} @else {
+  <div class="lines">
+    @for (item of cart.items(); track item.productId) {
+      <div class="line">
+        <div class="name">
+          <a [routerLink]="['/shop', item.productId]">{{ item.name }}</a>
+          <span class="unit">{{ item.price | currency:'KES':'code':'1.0-0' }} each</span>
+        </div>
+
+        <div class="qty">
+          <button type="button" aria-label="Decrease quantity"
+                  (click)="cart.setQuantity(item.productId, item.quantity - 1)">&minus;</button>
+          <span>{{ item.quantity }}</span>
+          <button type="button" aria-label="Increase quantity"
+                  [disabled]="item.quantity >= item.maxQuantity"
+                  (click)="cart.setQuantity(item.productId, item.quantity + 1)">+</button>
+        </div>
+
+        <div class="subtotal">
+          {{ (item.price * item.quantity) | currency:'KES':'code':'1.0-0' }}
+        </div>
+
+        <button type="button" class="remove" (click)="cart.remove(item.productId)">
+          Remove
+        </button>
+      </div>
+    }
+  </div>
+
+  <div class="summary">
+    <p class="total">
+      Total: <strong>{{ cart.totalPrice() | currency:'KES':'code':'1.0-0' }}</strong>
+    </p>
+    <button type="button" class="btn btn-outline" (click)="cart.clear()">Clear cart</button>
+    <a [href]="whatsappUrl()" target="_blank" rel="noopener" class="btn btn-outline">
+      Order via WhatsApp
+    </a>
+    <a routerLink="/checkout" class="btn btn-primary">Checkout</a>
+  </div>
+  <p class="note">
+    Prices shown are for reference. The shop confirms availability and the final
+    price with you on WhatsApp.
+  </p>
+}

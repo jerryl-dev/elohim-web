@@ -68,3 +68,65 @@ h1 {
     animation: none;
   }
 }
+
+.btn-light {
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.4);
+  color: #fff;
+}
+
+.btn-light:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.mini-service {
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 18px;
+}
+
+.mini-service h3 {
+  margin: 8px 0 4px;
+  font-size: 1.05rem;
+}
+
+.mini-service p {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.95rem;
+}
+
+.mini-icon {
+  color: var(--color-primary);
+}.btn-light {
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.4);
+  color: #fff;
+}
+
+.btn-light:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.mini-service {
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 18px;
+}
+
+.mini-service h3 {
+  margin: 8px 0 4px;
+  font-size: 1.05rem;
+}
+
+.mini-service p {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.95rem;
+}
+
+.mini-icon {
+  color: var(--color-primary);
+}

@@ -1,0 +1,45 @@
+<app-admin-nav />
+<h2>Orders</h2>
+
+<div class="filters">
+  @for (f of filters; track f.label) {
+    <button type="button" [class.active]="status() === f.value" (click)="selectStatus(f.value)">
+      {{ f.label }}
+    </button>
+  }
+</div>
+
+@if (loading()) {
+  <p>Loading orders...</p>
+} @else if (failed()) {
+  <p class="error">Could not load orders. Please try again.</p>
+} @else if (orders().length === 0) {
+  <p>No orders here.</p>
+} @else {
+  <p class="muted">{{ totalElements() }} order(s)</p>
+
+  <div class="list">
+    @for (item of orders(); track item.order.id) {
+      <a class="row" [routerLink]="['/admin/orders', item.order.id]">
+        <div>
+          <strong>Order #{{ item.order.id }}</strong> &middot; {{ item.customerName }}
+          <span class="date">{{ item.order.createdAt | date:'medium' }}</span>
+        </div>
+        <span class="muted">
+          {{ item.order.fulfilmentMethod === 'DELIVERY' ? 'Delivery' : 'Pickup' }}
+          &middot; {{ item.order.paymentStatus === 'PAID' ? 'Paid' : 'Unpaid' }}
+        </span>
+        <span [class]="'badge badge-' + item.order.status">{{ statusLabels[item.order.status] }}</span>
+        <span class="amount">{{ item.order.totalAmount | currency:'KES':'code':'1.0-0' }}</span>
+      </a>
+    }
+  </div>
+
+  @if (totalPages() > 1) {
+    <nav class="pager">
+      <button type="button" (click)="goToPage(page() - 1)" [disabled]="page() === 0">Previous</button>
+      <span>Page {{ page() + 1 }} of {{ totalPages() }}</span>
+      <button type="button" (click)="goToPage(page() + 1)" [disabled]="page() + 1 >= totalPages()">Next</button>
+    </nav>
+  }
+}

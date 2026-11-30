@@ -1,0 +1,35 @@
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.order {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 16px;
+  align-items: center;
+  padding: 14px 16px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.order:hover {
+  background: var(--color-surface);
+}
+
+.date {
+  display: block;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+.amount {
+  font-weight: 600;
+}
+
+.error {
+  color: var(--color-danger);
+}

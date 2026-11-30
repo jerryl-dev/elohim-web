@@ -1,0 +1,69 @@
+<p><a routerLink="/admin/products">&larr; All products</a></p>
+
+<h2>{{ isEdit ? 'Edit product' : 'Add product' }}</h2>
+
+@if (loading()) {
+  <p>Loading product...</p>
+} @else if (notFound()) {
+  <p>That product doesn't exist.</p>
+} @else {
+  <form class="form" (ngSubmit)="onSubmit()">
+    <label class="field">
+      Name
+      <input type="text" name="name" [(ngModel)]="name" required maxlength="160" />
+    </label>
+
+    <label class="field">
+      Category
+      <select name="categoryId" [(ngModel)]="categoryId" required>
+        <option [ngValue]="null" disabled>Choose a category</option>
+        @for (category of categories(); track category.id) {
+          <option [ngValue]="category.id">{{ category.name }}</option>
+        }
+      </select>
+    </label>
+
+    <div class="row">
+      <label class="field">
+        Price (KES)
+        <input type="number" name="price" [(ngModel)]="price" required min="0.01" step="0.01" />
+      </label>
+
+      <label class="field">
+        Stock quantity
+        <input type="number" name="stockQty" [(ngModel)]="stockQty" min="0" step="1" />
+      </label>
+    </div>
+
+    <label class="field">
+      Specifications (line breaks are kept)
+      <textarea name="specs" [(ngModel)]="specs" rows="5" maxlength="5000"></textarea>
+    </label>
+
+    <label class="field">
+      Image link (optional, starts with https://)
+      <input type="url" name="imageUrl" [(ngModel)]="imageUrl" maxlength="500"
+             placeholder="https://..." />
+    </label>
+
+    @if (imageUrl.startsWith('http')) {
+      <img class="preview" [src]="imageUrl" alt="Image preview" />
+    }
+
+    <label class="check">
+      <input type="checkbox" name="featured" [(ngModel)]="featured" />
+      Featured (shown on the home page)
+    </label>
+
+    <div class="buttons">
+      <button type="submit" class="btn btn-primary" [disabled]="saving()">
+        {{ saving() ? 'Saving...' : 'Save product' }}
+      </button>
+      <a routerLink="/admin/products" class="btn btn-outline">Cancel</a>
+    </div>
+
+    @if (errorMessage()) {
+      <p class="error">{{ errorMessage() }}</p>
+    }
+  </form>
+}

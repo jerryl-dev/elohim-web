@@ -1,0 +1,84 @@
+<p><a routerLink="/orders">&larr; My orders</a></p>
+
+@if (loading()) {
+  <p>Loading order...</p>
+} @else if (notFound()) {
+  <h2>Order not found</h2>
+  <p>We couldn't find this order.</p>
+} @else if (error()) {
+  <p class="error">{{ error() }}</p>
+} @else if (order(); as o) {
+  <div class="head">
+    <h2>Order #{{ o.id }}</h2>
+    <span [class]="'badge badge-' + o.status">{{ statusLabels[o.status] }}</span>
+  </div>
+  <p class="muted">Placed {{ o.createdAt | date:'medium' }}</p>
+
+  @if (o.status === 'PENDING') {
+    <p class="info">
+      The shop will check availability and confirm your order. You pay nothing until then.
+    </p>
+  }
+  @if (o.status === 'CANCELLED' && o.cancelReason) {
+    <p class="error">Cancelled: {{ o.cancelReason }}</p>
+  }
+
+  <table class="lines">
+    <thead>
+      <tr><th>Item</th><th>Qty</th><th>Unit price</th><th>Total</th></tr>
+    </thead>
+    <tbody>
+      @for (line of o.items; track line.productId) {
+        <tr>
+          <td>{{ line.name }}</td>
+          <td>{{ line.quantity }}</td>
+          <td>{{ line.unitPrice | currency:'KES':'code':'1.0-0' }}</td>
+          <td>{{ line.lineTotal | currency:'KES':'code':'1.0-0' }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+
+  <div class="totals">
+    <div><span>Items total</span><span>{{ o.itemsTotal | currency:'KES':'code':'1.0-0' }}</span></div>
+    @if (o.fulfilmentMethod === 'DELIVERY') {
+      <div><span>Delivery fee</span><span>{{ o.deliveryFee | currency:'KES':'code':'1.0-0' }}</span></div>
+    }
+    <div class="grand">
+      <span>Total</span>
+      <strong>{{ o.totalAmount | currency:'KES':'code':'1.0-0' }}</strong>
+    </div>
+  </div>
+
+  <h3>Details</h3>
+  <dl class="details">
+    <dt>Receiving</dt><dd>{{ fulfilmentLabels[o.fulfilmentMethod] }}</dd>
+    @if (o.deliveryAddress) {
+      <dt>Address</dt><dd>{{ o.deliveryAddress }}</dd>
+    }
+    <dt>Payment</dt>
+    <dd>{{ paymentLabels[o.paymentMethod] }} ({{ o.paymentStatus === 'PAID' ? 'paid' : 'unpaid' }})</dd>
+    <dt>Contact</dt><dd>{{ o.contactName }}, {{ o.contactPhone }}</dd>
+    @if (o.notes) {
+      <dt>Your note</dt><dd>{{ o.notes }}</dd>
+    }
+  </dl>
+
+  <div class="actions">
+    @if (o.canCancel) {
+      <button type="button" class="btn btn-outline" [disabled]="cancelling()" (click)="cancel(o)">
+        {{ cancelling() ? 'Cancelling...' : 'Cancel order' }}
+      </button>
+    }
+    @if (o.canPayOnline) {
+      <button type="button" class="btn btn-primary" disabled>Pay now (coming soon)</button>
+    }
+  </div>
+
+  @if (o.status === 'CONFIRMED' && !o.canCancel) {
+    <p class="muted">To cancel a confirmed order, please contact the shop.</p>
+  }
+  @if (actionError()) {
+    <p class="error">{{ actionError() }}</p>
+  }
+}

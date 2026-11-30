@@ -66,3 +66,7 @@ h3 a {
 h3 a:hover {
   text-decoration: underline;
 }
+
+.btn {
+  margin-top: auto;
+}

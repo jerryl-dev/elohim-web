@@ -52,3 +52,14 @@ img,
     grid-template-columns: 1fr;
   }
 }
+.added {
+  color: var(--color-success);
+}
+
+.info .btn {
+  margin: 8px 0 12px;
+}
+
+.info h3 {
+  margin-top: 20px;
+}

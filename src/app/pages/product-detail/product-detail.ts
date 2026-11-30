@@ -5,6 +5,7 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 
 import { Product } from '../../core/models/product.model';
 import { ProductService } from '../../core/services/product.service';
+import { CartService } from '../../core/services/cart.service';
 
 @Component({
   selector: 'app-product-detail',
@@ -20,6 +21,13 @@ export class ProductDetail {
   protected readonly loading = signal(true);
   protected readonly notFound = signal(false);
   protected readonly error = signal('');
+  private readonly cart = inject(CartService);
+  protected readonly added = signal(false);
+
+  protected addToCart(product: Product): void {
+    this.cart.add(product);
+    this.added.set(true);
+  }
 
   constructor() {
     const id = Number(this.route.snapshot.paramMap.get('id'));

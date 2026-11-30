@@ -1,9 +1,9 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { HttpErrorResponse } from '@angular/common/http';
-import { RouterLink } from '@angular/router';
-
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../core/services/auth.service';
+import { safeReturnUrl } from '../../core/return-url';
 
 @Component({
   selector: 'app-register',
@@ -13,6 +13,8 @@ import { AuthService } from '../../core/services/auth.service';
 })
 export class Register {
   private readonly auth = inject(AuthService);
+  private readonly router = inject(Router);
+  private readonly route = inject(ActivatedRoute);
 
   protected fullName = '';
   protected email = '';
@@ -28,9 +30,10 @@ export class Register {
     this.loading.set(true);
 
     this.auth.register(this.fullName, this.email, this.password).subscribe({
-      next: user => {
+      next: () => {
         this.loading.set(false);
-        this.successMessage.set(`Account created. Welcome, ${user.fullName}!`);
+        const returnUrl = this.route.snapshot.queryParamMap.get('returnUrl');
+        this.router.navigateByUrl(safeReturnUrl(returnUrl));
       },
       error: (err: HttpErrorResponse) => {
         this.loading.set(false);

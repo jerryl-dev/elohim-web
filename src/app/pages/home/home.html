@@ -8,6 +8,9 @@
     </p>
     <div class="actions">
       <a routerLink="/shop" class="btn btn-primary">Shop Now</a>
+      <a [href]="contactLink" target="_blank" rel="noopener" class="btn btn-light">
+        Contact Us
+      </a>
     </div>
   </div>
 </section>
@@ -20,12 +23,9 @@
 
   @if (loading()) {
     <p>Loading featured products...</p>
-  }  @if (loading()) {
-    <p>Loading featured products...</p>
   } @else if (failed()) {
     <p>We couldn't load featured products right now. Please try again shortly.</p>
-  } @else if (featured().length === 0) 
-  {} @else if (featured().length === 0) {
+  } @else if (featured().length === 0) {
     <p>New products are coming soon.</p>
   } @else {
     <div class="grid">
@@ -35,3 +35,26 @@
     </div>
   }
 </section>
+
+@if (services().length > 0) {
+  <section class="section alt">
+    <div class="container">
+      <div class="section-head">
+        <h2>Our services</h2>
+        <a routerLink="/services">All services &rarr;</a>
+      </div>
+
+      <div class="grid">
+        @for (service of services(); track service.id) {
+          <article class="mini-service">
+            <span class="mini-icon"><app-service-icon [name]="service.icon" /></span>
+            <h3>{{ service.name }}</h3>
+            @if (service.description) {
+              <p>{{ service.description }}</p>
+            }
+          </article>
+        }
+      </div>
+    </div>
+  </section>
+}

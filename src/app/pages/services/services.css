@@ -14,7 +14,7 @@
 }
 
 .icon {
-  font-size: 1.8rem;
+  color: var(--color-primary);
 }
 
 .service h2 {
@@ -25,10 +25,14 @@
 .service p {
   margin: 0;
   color: var(--color-muted);
-  flex: 1;
 }
 
 .service .btn {
   align-self: flex-start;
-  margin-top: 8px;
+  margin-top: auto;
+  padding-top: 6px;
+}
+
+.error {
+  color: var(--color-danger);
 }

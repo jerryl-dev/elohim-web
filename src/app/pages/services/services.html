@@ -7,19 +7,29 @@
 
 <section class="section">
   <div class="container">
-    <div class="grid">
-      @for (service of services; track service.slug) {
-        <article class="service">
-          <span class="icon" aria-hidden="true">{{ service.icon }}</span>
-          <h2>{{ service.title }}</h2>
-          <p>{{ service.description }}</p>
-          <a class="btn btn-outline btn-sm"
-             routerLink="/contact"
-             [queryParams]="{ service: service.slug }">
-            Request this service
-          </a>
-        </article>
-      }
-    </div>
+    @if (loading()) {
+      <p>Loading services...</p>
+    } @else if (failed()) {
+      <p class="error">We couldn't load our services right now. Please try again shortly.</p>
+    } @else {
+      <div class="grid">
+        @for (service of services(); track service.id) {
+          <article class="service">
+            <span class="icon"><app-service-icon [name]="service.icon" /></span>
+            <h2>{{ service.name }}</h2>
+
+            @if (service.description) {
+              <p>{{ service.description }}</p>
+            }
+
+            <a class="btn btn-outline btn-sm"
+               [href]="requestLink(service)"
+               target="_blank" rel="noopener">
+              Request this service
+            </a>
+          </article>
+        }
+      </div>
+    }
   </div>
 </section>

@@ -1,0 +1,61 @@
+<app-admin-nav />
+
+<div class="top">
+  <h2>Products</h2>
+  <a routerLink="/admin/products/new" class="btn btn-primary">Add product</a>
+</div>
+
+<form class="search" (ngSubmit)="onSearch()">
+  <input type="search" name="search" placeholder="Search by name..." [(ngModel)]="searchText" />
+  <button type="submit">Search</button>
+  @if (appliedSearch()) {
+    <button type="button" (click)="clearSearch()">Clear</button>
+  }
+</form>
+
+@if (actionError()) {
+  <p class="error">{{ actionError() }}</p>
+}
+
+@if (loading()) {
+  <p>Loading products...</p>
+} @else if (failed()) {
+  <p class="error">Could not load products. Please try again.</p>
+} @else if (products().length === 0) {
+  <p>No products found.</p>
+} @else {
+  <p class="muted">{{ totalElements() }} product(s)</p>
+
+  <div class="scroll">
+    <table class="lines">
+      <thead>
+        <tr>
+          <th>Name</th><th>Category</th><th>Price</th><th>Stock</th><th>Featured</th><th></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (p of products(); track p.id) {
+          <tr>
+            <td>{{ p.name }}</td>
+            <td>{{ p.category.name }}</td>
+            <td>{{ p.price | currency:'KES':'code':'1.0-0' }}</td>
+            <td [class.out]="p.stockQty === 0">{{ p.stockQty }}</td>
+            <td>{{ p.featured ? 'Yes' : '' }}</td>
+            <td class="actions">
+              <a [routerLink]="['/admin/products', p.id, 'edit']">Edit</a>
+              <button type="button" class="remove" (click)="remove(p)">Delete</button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  @if (totalPages() > 1) {
+    <nav class="pager">
+      <button type="button" (click)="goToPage(page() - 1)" [disabled]="page() === 0">Previous</button>
+      <span>Page {{ page() + 1 }} of {{ totalPages() }}</span>
+      <button type="button" (click)="goToPage(page() + 1)" [disabled]="page() + 1 >= totalPages()">Next</button>
+    </nav>
+  }
+}

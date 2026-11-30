@@ -26,6 +26,14 @@
         <p class="stock out">Out of stock</p>
       }
 
+      <button type="button" class="btn btn-primary"
+              [disabled]="!p.inStock" (click)="addToCart(p)">
+        Add to cart
+      </button>
+      @if (added()) {
+        <p class="added">Added! <a routerLink="/cart">View cart</a></p>
+      }
+
       @if (p.specs) {
         <h3>Specifications</h3>
         <p class="specs">{{ p.specs }}</p>

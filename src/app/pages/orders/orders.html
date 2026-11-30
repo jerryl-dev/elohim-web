@@ -1,0 +1,23 @@
+<h2>My orders</h2>
+
+@if (loading()) {
+  <p>Loading your orders...</p>
+} @else if (failed()) {
+  <p class="error">We couldn't load your orders. Please try again shortly.</p>
+} @else if (orders().length === 0) {
+  <p>You haven't placed any orders yet.</p>
+  <a routerLink="/shop" class="btn btn-primary">Browse the shop</a>
+} @else {
+  <div class="list">
+    @for (order of orders(); track order.id) {
+      <a class="order" [routerLink]="['/orders', order.id]">
+        <div>
+          <strong>Order #{{ order.id }}</strong>
+          <span class="date">{{ order.createdAt | date:'medium' }}</span>
+        </div>
+        <span [class]="'badge badge-' + order.status">{{ statusLabels[order.status] }}</span>
+        <span class="amount">{{ order.totalAmount | currency:'KES':'code':'1.0-0' }}</span>
+      </a>
+    }
+  </div>
+}

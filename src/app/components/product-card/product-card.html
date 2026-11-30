@@ -21,4 +21,9 @@
   } @else {
     <p class="stock out">Out of stock</p>
   }
+
+    <button type="button" class="btn btn-primary btn-sm"
+          [disabled]="!product().inStock" (click)="addToCart()">
+    Add to cart
+  </button>
 </article>

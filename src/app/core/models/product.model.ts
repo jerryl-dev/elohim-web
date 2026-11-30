@@ -11,3 +11,12 @@ export interface Product {
   featured: boolean;
   category: Category;
 }
+export interface ProductInput {
+  name: string;
+  specs?: string;
+  price: number;
+  stockQty?: number;
+  imageUrl?: string;
+  featured?: boolean;
+  categoryId: number;
+}

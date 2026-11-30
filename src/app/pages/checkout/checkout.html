@@ -1,0 +1,99 @@
+<h2>Checkout</h2>
+
+@if (items().length === 0) {
+  <p>Your cart is empty.</p>
+  <a routerLink="/shop" class="btn btn-primary">Browse the shop</a>
+} @else {
+  <div class="layout">
+    <form class="form" (ngSubmit)="onSubmit()">
+      <fieldset>
+        <legend>How would you like to get your order?</legend>
+        <label class="choice">
+          <input type="radio" name="fulfilment"
+                 [checked]="fulfilment() === 'PICKUP'"
+                 (change)="fulfilment.set('PICKUP')" />
+          Pickup from the shop
+        </label>
+        <label class="choice">
+          <input type="radio" name="fulfilment"
+                 [checked]="fulfilment() === 'DELIVERY'"
+                 (change)="fulfilment.set('DELIVERY')" />
+          Delivery
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>How would you like to pay?</legend>
+        <label class="choice">
+          <input type="radio" name="payment"
+                 [checked]="payment() === 'ON_HANDOVER'"
+                 (change)="payment.set('ON_HANDOVER')" />
+          Pay at pickup or delivery
+        </label>
+        <label class="choice">
+          <input type="radio" name="payment"
+                 [checked]="payment() === 'MPESA_ONLINE'"
+                 (change)="payment.set('MPESA_ONLINE')" />
+          M-Pesa (online)
+        </label>
+        @if (payment() === 'MPESA_ONLINE') {
+          <p class="hint">
+            Online payment opens after the shop confirms your order. It isn't
+            available yet, so the shop will contact you about payment.
+          </p>
+        }
+      </fieldset>
+
+      <label class="field">
+        Contact name
+        <input type="text" name="contactName" [(ngModel)]="contactName"
+               required maxlength="120" />
+      </label>
+
+      <label class="field">
+        Phone number
+        <input type="tel" name="contactPhone" [(ngModel)]="contactPhone"
+               required maxlength="32" placeholder="0712 345 678" />
+      </label>
+
+      @if (fulfilment() === 'DELIVERY') {
+        <label class="field">
+          Delivery address
+          <textarea name="deliveryAddress" [(ngModel)]="deliveryAddress"
+                    required maxlength="255" rows="3"></textarea>
+        </label>
+      }
+
+      <label class="field">
+        Notes for the shop (optional)
+        <textarea name="notes" [(ngModel)]="notes" maxlength="500" rows="3"></textarea>
+      </label>
+
+      <button type="submit" class="btn btn-primary" [disabled]="submitting()">
+        {{ submitting() ? 'Placing order...' : 'Place order' }}
+      </button>
+
+      @if (errorMessage()) {
+        <p class="error">{{ errorMessage() }}</p>
+      }
+    </form>
+
+    <aside class="summary">
+      <h3>Your order</h3>
+      @for (item of items(); track item.productId) {
+        <div class="row">
+          <span>{{ item.quantity }} &times; {{ item.name }}</span>
+          <span>{{ item.price * item.quantity | currency:'KES':'code':'1.0-0' }}</span>
+        </div>
+      }
+      <div class="row total">
+        <span>Items total</span>
+        <strong>{{ totalPrice() | currency:'KES':'code':'1.0-0' }}</strong>
+      </div>
+      <p class="hint">
+        You pay nothing now. The shop confirms availability first, and adds a
+        delivery fee for delivery orders.
+      </p>
+    </aside>
+  </div>
+}
